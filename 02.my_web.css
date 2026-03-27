@@ -1,0 +1,490 @@
+﻿/* CSS code for my_web.html */
+
+body {
+    margin: 0; /* 去掉浏览器默认外边距，让页面更容易控制 */
+    background:
+        radial-gradient(circle at top, rgba(205, 223, 214, 0.65), transparent 32%),
+        linear-gradient(180deg, #f3efe6 0%, #f8f6f1 42%, #efe7db 100%); /* 用渐变让背景更有层次 */
+    color: #2a2722; /* 正文颜色使用偏暖的深灰色 */
+    font-family: "Microsoft YaHei", "PingFang SC", sans-serif; /* 中文优先使用清晰易读的字体 */
+}
+
+html {
+    scroll-behavior: smooth; /* 点击导航时平滑滚动到对应区域 */
+}
+
+.site-nav {
+    position: sticky; /* 导航栏滚动时固定在顶部 */
+    top: 0;
+    z-index: 10; /* 提高层级，避免被其他内容遮住 */
+    backdrop-filter: blur(10px); /* 给导航一个轻微毛玻璃效果 */
+    background-color: rgba(248, 245, 239, 0.88); /* 半透明背景让界面更轻盈 */
+    border-bottom: 1px solid rgba(92, 81, 64, 0.12); /* 用浅线条划分导航和页面 */
+}
+
+.nav-inner {
+    max-width: 1100px; /* 限制导航内容宽度 */
+    margin: 0 auto; /* 整体水平居中 */
+    padding: 16px 24px; /* 给导航留出点击空间 */
+    display: flex; /* logo 与导航链接横向排列 */
+    justify-content: space-between; /* 两端分布，版面更舒展 */
+    align-items: center; /* 垂直居中 */
+    gap: 20px; /* 防止内容贴得太近 */
+}
+
+.nav-brand {
+    color: #28463d; /* 品牌色使用偏墨绿色 */
+    font-size: 22px; /* 品牌文字稍大，形成识别点 */
+    font-weight: 700; /* 加粗突出网站名称 */
+    text-decoration: none; /* 去掉默认下划线 */
+    letter-spacing: 1px; /* 略微拉开字距，更有标题感 */
+}
+
+.nav-links {
+    display: flex; /* 导航链接横向排列 */
+    flex-wrap: wrap; /* 小屏幕下允许自动换行 */
+    justify-content: center; /* 多行时居中更整齐 */
+    gap: 16px; /* 链接之间留出间距 */
+}
+
+.nav-links a {
+    color: #5c5140; /* 导航链接颜色稍柔和 */
+    text-decoration: none; /* 去掉下划线，保持简洁 */
+    font-size: 15px; /* 控制导航文字大小 */
+    padding: 8px 14px; /* 增加点击区域 */
+    border-radius: 999px; /* 做成圆角胶囊样式 */
+    transition: background-color 0.25s ease, color 0.25s ease; /* 鼠标经过时更自然 */
+}
+
+.nav-links a:hover {
+    background-color: rgba(40, 70, 61, 0.12); /* hover 时添加浅色背景 */
+    color: #28463d; /* hover 时颜色更深 */
+}
+
+.site-header {
+    padding: 56px 24px 28px; /* 页头上方更开阔，下方略收紧 */
+}
+
+.hero-card {
+    max-width: 1100px; /* 控制主视觉区域宽度 */
+    margin: 0 auto; /* 让主视觉区域居中 */
+    padding: 40px 28px; /* 给卡片留出足够呼吸空间 */
+    border-radius: 28px; /* 使用大圆角让界面更柔和 */
+    background: linear-gradient(135deg, rgba(255, 252, 246, 0.95), rgba(239, 233, 221, 0.92)); /* 让主卡片更有层次 */
+    box-shadow: 0 18px 40px rgba(86, 72, 50, 0.12); /* 阴影提升立体感 */
+    border: 1px solid rgba(120, 103, 79, 0.12); /* 细边框让卡片边界更清晰 */
+}
+
+.logo-clumns {
+    display: flex; /* 使用 flex 控制 logo 与文字排版 */
+    flex-direction: row; /* 桌面端采用左右布局，更像主视觉区 */
+    align-items: center; /* logo 和文字垂直方向居中 */
+    gap: 28px; /* 拉开 logo 与文字距离 */
+}
+
+.logo-img {
+    width: 140px; /* 稍微放大 logo，让它成为视觉焦点 */
+    height: 140px; /* 高宽保持一致，避免变形 */
+    object-fit: cover; /* 图片尽量铺满容器 */
+    display: block; /* 去掉行内元素空隙 */
+    border-radius: 28px; /* 让 logo 容器拥有统一的圆角风格 */
+    border: 4px solid rgba(255, 255, 255, 0.85); /* 加白边增强精致感 */
+    box-shadow: 0 12px 24px rgba(77, 65, 49, 0.16); /* 给 logo 增加立体感 */
+}
+
+.logo-text {
+    display: flex; /* 文字区域内部继续使用 flex 布局 */
+    flex-direction: column; /* 标题、副标题、简介上下排列 */
+    align-items: flex-start; /* 左对齐，更像正式版头 */
+    gap: 12px; /* 每段文字之间留出层次 */
+}
+
+.site-title {
+    margin: 0; /* 去掉 h1 默认外边距 */
+    font-size: 42px; /* 主标题字号更大，突出页面主角 */
+    font-weight: 700; /* 加粗增强识别度 */
+    color: #213a33; /* 用深墨绿色作为主标题颜色 */
+    line-height: 1.15; /* 缩紧标题行高，更有精神 */
+    letter-spacing: 1px; /* 稍微增加字距，避免显得拥挤 */
+}
+
+.logo-sub {
+    margin: 0; /* 去掉 p 标签默认外边距 */
+    font-size: 18px; /* 副标题略小于主标题 */
+    font-weight: 500; /* 让副标题有一点存在感但不抢眼 */
+    color: #8a5a33; /* 用偏暖棕色作为点缀色 */
+    line-height: 1.6; /* 中文阅读更舒展 */
+}
+
+.hero-intro {
+    max-width: 620px; /* 控制段落宽度，提升阅读体验 */
+    margin: 0; /* 去掉默认外边距 */
+    font-size: 16px; /* 简介采用舒适的正文大小 */
+    line-height: 1.9; /* 增加行高，长句更好读 */
+    color: #5e5549; /* 颜色略浅，和标题形成区分 */
+}
+
+.page-main {
+    max-width: 1100px; /* 控制页面主体内容总宽度 */
+    margin: 0 auto; /* 主体内容整体居中 */
+    padding: 20px 24px 64px; /* 页面底部留更多空间，显得完整 */
+}
+
+.content-section {
+    margin-top: 28px; /* 不同区域之间保持清晰间隔 */
+    padding: 28px; /* 区域内部留白让信息更从容 */
+    border-radius: 24px; /* 统一使用圆角卡片风格 */
+    background-color: rgba(255, 252, 247, 0.88); /* 卡片采用温暖的浅色背景 */
+    border: 1px solid rgba(120, 103, 79, 0.12); /* 边框帮助区块成型 */
+    box-shadow: 0 12px 28px rgba(87, 74, 56, 0.08); /* 阴影让卡片更立体 */
+}
+
+.section-heading {
+    margin-bottom: 20px; /* 标题区与内容区之间拉开距离 */
+}
+
+.section-tag {
+    margin: 0 0 8px; /* 标签和标题之间留一点距离 */
+    color: #a06a40; /* 小标签使用偏暖强调色 */
+    font-size: 13px; /* 标签字号偏小，作为辅助信息 */
+    font-weight: 700; /* 加粗增强识别度 */
+    letter-spacing: 1.4px; /* 拉开字距，营造章节感 */
+    text-transform: uppercase; /* 英文标签统一大写 */
+}
+
+.section-heading h2 {
+    margin: 0; /* 去掉 h2 默认外边距 */
+    color: #213a33; /* 区域标题延续主色 */
+    font-size: 30px; /* 区域标题字号明显高于正文 */
+    line-height: 1.2; /* 控制标题紧凑度 */
+}
+
+.section-desc {
+    max-width: 720px; /* 控制说明文字行宽 */
+    margin: 12px 0 0; /* 和标题拉开一点距离 */
+    color: #655d53; /* 说明文字颜色稍淡 */
+    font-size: 16px; /* 说明文字采用舒适大小 */
+    line-height: 1.85; /* 提升长句可读性 */
+}
+
+.about-layout {
+    display: grid; /* 个人介绍内容使用双列布局 */
+    grid-template-columns: 1.2fr 0.8fr; /* 左边正文更宽，右边补充卡片更窄 */
+    gap: 24px; /* 两列之间留出间距 */
+    align-items: start; /* 顶部对齐，保证阅读连贯 */
+}
+
+.about-points {
+    display: grid; /* 右侧补充信息卡片采用纵向排列 */
+    gap: 16px; /* 卡片之间留空 */
+}
+
+.about-card,
+.note-card,
+.practice-card,
+.message-list-item {
+    padding: 20px; /* 卡片内部留白 */
+    border-radius: 18px; /* 统一小卡片圆角 */
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.95), rgba(245, 238, 227, 0.85)); /* 给小卡片增加轻微层次 */
+    border: 1px solid rgba(138, 111, 82, 0.10); /* 用淡边框增强卡片边界 */
+}
+
+.timeline-list {
+    display: grid; /* 用网格排列时间节点 */
+    gap: 18px; /* 节点之间留出垂直距离 */
+}
+
+.timeline-item {
+    display: grid; /* 年份和内容采用双列布局 */
+    grid-template-columns: 90px 1fr; /* 左边是年份，右边是内容 */
+    gap: 18px; /* 两列之间拉开距离 */
+    align-items: start; /* 顶部对齐，便于阅读 */
+    padding: 18px 16px; /* 每个节点内部留白 */
+    border-radius: 18px; /* 节点卡片使用圆角 */
+    background-color: rgba(245, 239, 228, 0.9); /* 节点背景略有区分 */
+}
+
+.timeline-year {
+    display: inline-flex; /* 让年份像一个小标签 */
+    align-items: center; /* 文字垂直居中 */
+    justify-content: center; /* 文字水平居中 */
+    min-height: 42px; /* 保证年份区域有稳定高度 */
+    padding: 0 12px; /* 左右留白，让年份更像徽章 */
+    border-radius: 999px; /* 做成胶囊形状 */
+    background-color: #28463d; /* 使用主色增强节奏感 */
+    color: #ffffff; /* 白字对比更清晰 */
+    font-weight: 700; /* 年份强调显示 */
+}
+
+.timeline-content h3,
+.note-card h3,
+.practice-card h3,
+.about-card h3,
+.message-list-title,
+.message-list-name {
+    margin: 0 0 10px; /* 标题与正文之间留空 */
+    color: #2f302c; /* 小标题使用深灰色 */
+    font-size: 20px; /* 小标题要明显高于正文 */
+}
+
+.timeline-content p,
+.note-card p,
+.practice-card p,
+.about-text,
+.about-card p,
+.footer-text,
+.footer-copy,
+.footer-contact,
+.form-tip,
+.empty-message,
+.message-list-content,
+.message-list-time {
+    margin: 0; /* 去掉段落默认外边距 */
+    color: #61574b; /* 正文采用柔和深灰色 */
+    font-size: 15px; /* 正文大小适中 */
+    line-height: 1.9; /* 提高阅读舒适度 */
+}
+
+.timeline-item-future {
+    border: 1px dashed rgba(40, 70, 61, 0.26); /* 用虚线提示这是未来待补充区域 */
+}
+
+.content-grid {
+    display: grid; /* 用网格做双栏布局 */
+    grid-template-columns: repeat(2, minmax(0, 1fr)); /* 大屏幕下左右两栏均分 */
+    gap: 28px; /* 两栏之间保持明显距离 */
+    margin-bottom: 12px; /* 和下方留言区再拉开一点距离，避免视觉上显得重合 */
+}
+
+.card-section {
+    height: 100%; /* 保持双栏卡片高度更整齐 */
+}
+
+.note-card-list,
+.practice-list,
+.message-list {
+    display: grid; /* 卡片内容采用网格排列 */
+    gap: 16px; /* 每张卡片之间留出间距 */
+}
+
+.about-section {
+    background: linear-gradient(135deg, rgba(236, 244, 239, 0.92), rgba(255, 250, 243, 0.92)); /* 个人介绍区域用不同渐变做区分 */
+}
+
+.about-text {
+    max-width: 860px; /* 控制介绍段落宽度 */
+}
+
+.message-layout {
+    display: grid; /* 留言区采用左右双栏结构 */
+    grid-template-columns: 1fr 1fr; /* 左侧表单，右侧留言列表 */
+    gap: 22px; /* 两列之间保持距离 */
+    align-items: start; /* 顶部对齐更整齐 */
+}
+
+.message-section {
+    margin-top: 40px; /* 让留言区与上方的内容保持更舒展的间距 */
+}
+
+.message-form,
+.message-list-panel {
+    padding: 22px; /* 表单和留言列表内部留白 */
+    border-radius: 20px; /* 使用统一圆角 */
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.92), rgba(241, 235, 225, 0.88)); /* 柔和底色提升层次 */
+    border: 1px solid rgba(120, 103, 79, 0.12); /* 细边框形成区域边界 */
+}
+
+.form-label {
+    display: block; /* 每个标签单独占一行 */
+    margin-bottom: 8px; /* 标签与输入框留出距离 */
+    color: #3d3a33; /* 标签颜色略深 */
+    font-size: 15px; /* 标签大小与正文协调 */
+    font-weight: 700; /* 加粗增强识别度 */
+}
+
+.form-input,
+.form-textarea {
+    width: 100%; /* 输入框占满容器宽度 */
+    padding: 14px 16px; /* 提升输入体验 */
+    border: 1px solid rgba(138, 111, 82, 0.25); /* 用柔和边框定义输入区域 */
+    border-radius: 14px; /* 圆角与整体风格统一 */
+    background-color: rgba(255, 252, 247, 0.98); /* 输入框用浅色背景 */
+    color: #2f302c; /* 输入文字颜色 */
+    font: inherit; /* 继承全局字体 */
+    box-sizing: border-box; /* 避免宽度计算问题 */
+}
+
+.form-input:focus,
+.form-textarea:focus {
+    outline: none; /* 去掉默认外边框 */
+    border-color: #8a5a33; /* 聚焦时用强调色 */
+    box-shadow: 0 0 0 4px rgba(138, 90, 51, 0.12); /* 聚焦状态更明显 */
+}
+
+.form-textarea {
+    resize: vertical; /* 允许用户上下调整高度 */
+    min-height: 132px; /* 保证输入区域足够舒服 */
+}
+
+.form-actions {
+    display: flex; /* 两个按钮横向排列 */
+    flex-wrap: wrap; /* 小屏幕下允许换行 */
+    gap: 12px; /* 按钮间距 */
+    margin-top: 16px; /* 和文本域拉开距离 */
+}
+
+.submit-button,
+.ghost-button {
+    border: none; /* 去掉默认按钮边框 */
+    border-radius: 999px; /* 使用胶囊按钮风格 */
+    padding: 12px 20px; /* 按钮内边距 */
+    font: inherit; /* 继承字体 */
+    font-weight: 700; /* 增强按钮辨识度 */
+    cursor: pointer; /* 鼠标悬停显示可点击 */
+    transition: transform 0.2s ease, background-color 0.2s ease; /* 悬停时更自然 */
+}
+
+.submit-button {
+    background-color: #28463d; /* 主按钮使用主色 */
+    color: #ffffff; /* 白字更清晰 */
+}
+
+.ghost-button {
+    background-color: rgba(40, 70, 61, 0.10); /* 次按钮使用浅主色 */
+    color: #28463d; /* 文字保持主色 */
+}
+
+.submit-button:hover,
+.ghost-button:hover {
+    transform: translateY(-1px); /* hover 时轻微上移增强反馈 */
+}
+
+.form-tip {
+    margin-top: 14px; /* 和按钮拉开距离 */
+}
+
+.message-list-title {
+    font-size: 22px; /* 留言列表标题稍大一些 */
+}
+
+.empty-message {
+    padding: 18px; /* 空状态也保持卡片感 */
+    border-radius: 16px; /* 与整体风格统一 */
+    background-color: rgba(255, 250, 243, 0.9); /* 轻微底色提示空状态 */
+}
+
+.message-list-item {
+    display: grid; /* 留言卡片内部使用纵向布局 */
+    gap: 8px; /* 信息之间留空 */
+}
+
+.message-list-name {
+    font-size: 18px; /* 昵称稍大一点，形成识别 */
+}
+
+.message-list-time {
+    font-size: 13px; /* 时间信息更小，更像辅助文本 */
+    color: #8a7d6c; /* 时间颜色再淡一点 */
+}
+
+.site-footer {
+    margin-top: 40px; /* 页脚和主体内容保持距离 */
+    padding: 28px 24px 42px; /* 页脚内部留白 */
+    background-color: rgba(40, 54, 48, 0.94); /* 页脚使用深色形成收束 */
+}
+
+.footer-inner {
+    max-width: 1100px; /* 控制页脚内容宽度 */
+    margin: 0 auto; /* 页脚内容居中 */
+}
+
+.footer-title {
+    margin: 0 0 10px; /* 标题和正文之间留空 */
+    color: #f5eee3; /* 浅色标题与深色背景形成对比 */
+    font-size: 22px; /* 页脚标题稍大一点 */
+    font-weight: 700; /* 强化识别度 */
+}
+
+.footer-text {
+    color: rgba(245, 238, 227, 0.86); /* 页脚说明文字用柔和浅色 */
+}
+
+.footer-contact {
+    margin-top: 10px; /* 与上方说明文字拉开距离 */
+    color: rgba(245, 238, 227, 0.9); /* 邮箱信息稍微突出一点 */
+}
+
+.footer-contact a {
+    color: #f4d8b5; /* 邮箱链接使用暖色强调 */
+    text-decoration: none; /* 去掉默认下划线 */
+}
+
+.footer-copy {
+    margin-top: 10px; /* 和说明文字拉开距离 */
+    color: rgba(245, 238, 227, 0.68); /* 版权信息再淡一点 */
+    font-size: 14px; /* 字号更小，更像辅助信息 */
+}
+
+@media (max-width: 900px) {
+    .about-layout,
+    .content-grid,
+    .message-layout {
+        grid-template-columns: 1fr; /* 中小屏幕下改为单列布局 */
+    }
+}
+
+@media (max-width: 820px) {
+    .nav-inner {
+        flex-direction: column; /* 小屏幕下导航改成上下排列 */
+        align-items: flex-start; /* 内容左对齐更自然 */
+    }
+
+    .logo-clumns {
+        flex-direction: column; /* 小屏幕下主视觉改成上下结构 */
+        text-align: center; /* 整体改为居中排版 */
+    }
+
+    .logo-text {
+        align-items: center; /* 小屏幕下文字居中更协调 */
+    }
+
+    .site-title {
+        font-size: 34px; /* 缩小标题，避免移动端过大 */
+    }
+
+    .timeline-item {
+        grid-template-columns: 1fr; /* 时间线节点改为单列布局 */
+    }
+}
+
+@media (max-width: 520px) {
+    .site-header {
+        padding-top: 32px; /* 小屏幕下收紧顶部空间 */
+    }
+
+    .hero-card,
+    .content-section,
+    .message-form,
+    .message-list-panel {
+        padding: 22px; /* 减少卡片内边距，适配窄屏 */
+    }
+
+    .logo-img {
+        width: 112px; /* 小屏幕下适当缩小 logo */
+        height: 112px;
+    }
+
+    .site-title {
+        font-size: 28px; /* 进一步缩小标题字号 */
+    }
+
+    .section-heading h2 {
+        font-size: 24px; /* 小屏幕下区域标题更协调 */
+    }
+
+    .submit-button,
+    .ghost-button {
+        width: 100%; /* 小屏幕下按钮铺满一行，更容易点击 */
+    }
+}
+
